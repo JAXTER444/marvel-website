@@ -235,6 +235,18 @@ if (form && success && emailLink) {
     }
   }
 
+  const formError = form.querySelector("#contact-form-error");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  function setFormError(message) {
+    if (formError) formError.textContent = message || "";
+  }
+
+  function contactUrl() {
+    const config = window.MARVEL_STATS || {};
+    return typeof config.contactUrl === "string" ? config.contactUrl.trim() : "";
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -245,6 +257,7 @@ if (form && success && emailLink) {
     const organisation = value(fields.organisation);
     const message = value(fields.message);
     let valid = true;
+    setFormError("");
 
     if (!name) {
       setError(fields.name, "Enter your name.");
@@ -296,24 +309,71 @@ if (form && success && emailLink) {
       return;
     }
 
-    const lines = [`Name: ${name}`, `Email: ${email}`];
-    if (phone) lines.push(`Phone: ${phone}`);
-    lines.push(`Enquiry: ${topic}`);
-    if (organisation) lines.push(`Organisation: ${organisation}`);
-    lines.push("", message);
+    const endpoint = contactUrl();
+    if (!endpoint) {
+      setFormError(
+        `Message delivery is not configured yet. Please email us at ${inbox}.`
+      );
+      return;
+    }
 
-    const mailto = `mailto:${inbox}?subject=${encodeURIComponent(`Website enquiry — ${topic}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+    }
 
-    form.hidden = true;
-    success.hidden = false;
-    success.querySelector("[data-lead]").textContent =
-      `Thanks, ${name}. Your email app should open with this note ready to send. If it doesn't, write to us at ${inbox}.`;
-    success.querySelector("h2").focus();
-    window.location.href = mailto;
+    void (async () => {
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            phone,
+            topic,
+            organisation,
+            message,
+            consent: true,
+          }),
+          mode: "cors",
+        });
+        let payload = null;
+        try {
+          payload = await response.json();
+        } catch {
+          payload = null;
+        }
+        if (!response.ok) {
+          throw new Error(
+            (payload && payload.error) ||
+              `Could not send your message. Please email us at ${inbox}.`
+          );
+        }
+
+        form.hidden = true;
+        success.hidden = false;
+        success.querySelector("[data-lead]").textContent =
+          `Thanks, ${name}. We’ve received your note and will reply within a business day.`;
+        success.querySelector("h2").focus();
+      } catch (err) {
+        setFormError(
+          err instanceof Error
+            ? err.message
+            : `Could not send your message. Please email us at ${inbox}.`
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send message";
+        }
+      }
+    })();
   });
 
   success.querySelector("[data-reset]").addEventListener("click", () => {
     form.reset();
+    setFormError("");
     form.hidden = false;
     success.hidden = true;
     fields.name.focus();
