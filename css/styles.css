@@ -482,7 +482,8 @@ a {
   backdrop-filter: blur(5px);
 }
 
-.hero-bar p {
+.hero-bar p,
+.hero-bar h1 {
   margin: 0;
   min-width: 0;
   font-family: var(--heading);
@@ -1366,7 +1367,8 @@ a {
     gap: 16px;
   }
 
-  .hero-bar p {
+  .hero-bar p,
+  .hero-bar h1 {
     font-size: 13px;
     line-height: 1.4;
   }
@@ -1957,7 +1959,7 @@ a {
 }
 
 .industry-quad {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .about-card {
@@ -2805,6 +2807,7 @@ a {
 
   .site-nav a,
   .hero-bar p,
+  .hero-bar h1,
   .btn,
   .copy h1,
   .copy h2,
@@ -2911,6 +2914,14 @@ a {
 .jobs-intro {
   margin-bottom: 20px;
   text-align: center;
+}
+
+.jobs-cv-note {
+  margin: 10px auto 0;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
 }
 
 .jobs-intro h1 {

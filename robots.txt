@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://marvelplacement.co.za/sitemap.xml

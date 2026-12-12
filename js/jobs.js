@@ -14,7 +14,7 @@ const filterPanel = document.querySelector("#job-filter-panel");
 const filterBody = document.querySelector("#job-filter-body");
 const filterClear = document.querySelector("#job-filter-clear");
 
-const SUBMIT_CV_FALLBACK = "https://cooptatio.vercel.app/apply/vacancy-not-found";
+const SUBMIT_CV_FALLBACK = "https://www.cooptatio.co.za/apply/vacancy-not-found";
 
 let currentJobs = [];
 /** @type {{ url: string, label: string }} */

@@ -1,16 +1,16 @@
 {
   "home": {
-    "heroLine": "A South African Consultancy, built around the placement.",
+    "heroLine": "A South African consultancy, built around the placement.",
     "aboutHeading": "The right fit goes beyond the CV.",
     "aboutBody": "A successful placement starts with understanding what a role actually demands. We look at the experience, skills and working environment behind every position, helping businesses find professionals who fit their requirements and candidates find opportunities where they can contribute and grow.",
     "industriesHeading": "Recruitment built around your industry.",
     "industriesIntro": "Every industry has its own demands. We match roles to the skills and experience each site, plant, or team actually needs.",
     "placementsHeading": "Placements that last.",
     "placementsBody": "We look beyond the job title to understand the role, the working environment and what makes someone the right fit. Employers find people suited to their business, while candidates find opportunities that align with their experience and ambitions. Across six industry sectors, we bring both sides together to build lasting working relationships.",
-    "statsNote": "Figures from our desk, updated 2026.",
+    "statsNote": "Figures from our desk, updated December 2026.",
     "stats": {
       "placements": { "value": 1240, "label": "Successful Placements" },
-      "years": { "value": 32, "suffix": "+", "label": "Years of combined experience" },
+      "years": { "value": 32, "suffix": "+", "label": "Years of combined consultant experience" },
       "vacancies": { "value": 25, "label": "Currently open vacancies" },
       "repeatRate": { "value": 82, "suffix": "%", "label": "Client Repeat Rate" }
     }
@@ -45,7 +45,7 @@
     "email": "admin@marvelplacement.co.za",
     "phone": "+27 12 030 0322",
     "phoneHref": "+27120300322",
-    "address": "37 Via Salara Crescent, Irene, Pretoria",
+    "address": "37 Via Salara Crescent, Irene, Pretoria, 0181",
     "hours": "Weekdays, 07h00–16h00"
   },
   "images": {
